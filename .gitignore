@@ -63,3 +63,13 @@ Thumbs.db
 # Supabase
 supabase/.branches
 supabase/.temp
+
+# Playwright MCP
+.playwright-mcp/
+
+# Screenshots
+*.png
+*.jpg
+
+# Next.js generated
+next-env.d.ts
