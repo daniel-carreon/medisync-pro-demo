@@ -42,6 +42,10 @@ export default async function AppointmentDetailPage({ params }: { params: Promis
   const aptDate = format(new Date(appointment.start_time), "EEEE d MMMM yyyy, h:mm a", { locale: es })
   const isActive = appointment.status === 'pending' || appointment.status === 'confirmed'
 
+  const email = patient.email as string | null
+  const phone = patient.phone as string | null
+  const allergies = patient.allergies as string | null
+
   return (
     <div className="max-w-3xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
@@ -56,17 +60,17 @@ export default async function AppointmentDetailPage({ params }: { params: Promis
         <h3 className="text-xs text-slate-500 uppercase tracking-wider mb-3">Paciente</h3>
         <p className="text-lg font-semibold text-slate-900">{patient.first_name as string} {patient.last_name as string}</p>
         <div className="mt-2 flex flex-wrap gap-4 text-sm text-slate-600">
-          {patient.email && <span>{patient.email as string}</span>}
-          {patient.phone && <span>{patient.phone as string}</span>}
+          {email ? <span>{email}</span> : null}
+          {phone ? <span>{phone}</span> : null}
         </div>
-        {patient.allergies && (patient.allergies as string) !== 'Ninguna' && (
+        {allergies && allergies !== 'Ninguna' ? (
           <div className="mt-3 flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 text-red-500" />
             <span className="inline-flex items-center rounded-full bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5">
-              Alergias: {patient.allergies as string}
+              Alergias: {allergies}
             </span>
           </div>
-        )}
+        ) : null}
       </div>
 
       {/* Service & Status */}
@@ -99,22 +103,22 @@ export default async function AppointmentDetailPage({ params }: { params: Promis
               <p className="text-xs text-slate-500 uppercase tracking-wider">Diagnostico</p>
               <p className="text-sm text-slate-900 mt-1">{medicalNote.diagnosis}</p>
             </div>
-            {medicalNote.prescription && (
+            {medicalNote.prescription ? (
               <div>
                 <p className="text-xs text-slate-500 uppercase tracking-wider">Receta</p>
                 <p className="text-sm text-slate-900 mt-1">{medicalNote.prescription}</p>
               </div>
-            )}
-            {medicalNote.private_notes && (
+            ) : null}
+            {medicalNote.private_notes ? (
               <div>
                 <p className="text-xs text-slate-500 uppercase tracking-wider">Notas Privadas</p>
                 <p className="text-sm text-slate-700 mt-1 italic">{medicalNote.private_notes}</p>
               </div>
-            )}
+            ) : null}
           </div>
 
           {/* Payment info */}
-          {payment && (
+          {payment ? (
             <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
               <h3 className="text-sm font-semibold text-slate-900 mb-3">Pago</h3>
               <div className="flex items-center justify-between">
@@ -125,7 +129,7 @@ export default async function AppointmentDetailPage({ params }: { params: Promis
                 <StatusBadge status={payment.status} />
               </div>
             </div>
-          )}
+          ) : null}
         </>
       ) : null}
     </div>

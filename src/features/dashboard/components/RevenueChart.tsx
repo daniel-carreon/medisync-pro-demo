@@ -14,9 +14,12 @@ export function RevenueChart({ data }: RevenueChartProps) {
         <BarChart data={data}>
           <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
           <XAxis dataKey="label" tick={{ fontSize: 12 }} stroke="#94a3b8" />
-          <YAxis tick={{ fontSize: 12 }} stroke="#94a3b8" tickFormatter={(v) => `$${v}`} />
+          <YAxis tick={{ fontSize: 12 }} stroke="#94a3b8" tickFormatter={(v: number) => `$${v}`} />
           <Tooltip
-            formatter={(value: number) => [`$${value.toFixed(2)}`, 'Ingresos']}
+            formatter={(value: unknown) => {
+              const numValue = typeof value === 'number' ? value : 0
+              return [`$${numValue.toFixed(2)}`, 'Ingresos']
+            }}
             contentStyle={{ borderRadius: '8px', border: '1px solid #e2e8f0' }}
           />
           <Bar dataKey="total" fill="#2563eb" radius={[4, 4, 0, 0]} />
